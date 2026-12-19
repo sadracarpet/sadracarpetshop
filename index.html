@@ -1097,9 +1097,80 @@ loadProducts();
   color:#ead19a;
 }
 </style>
+<style>
+.sadra-consult-card {
+  display: block;
+  position: fixed;
+  right: 15px;
+  bottom: 18px;
+  width: 230px;
+  max-width: calc(100vw - 30px);
+  background: #fff;
+  border: 2px solid #c9a45c;
+  border-radius: 12px;
+  padding: 13px;
+  z-index: 9998;
+  box-shadow: 0 4px 18px #0003;
+  direction: rtl;
+  text-align: center;
+}
 
-<div class="sadra-consult-card">
+.sadra-consult-close {
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  border: none;
+  background: transparent;
+  color: #541b27;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.sadra-consult-card h3 {
+  color: #541b27;
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.sadra-consult-card p {
+  color: #35251f;
+  font-size: 11px;
+  margin: 0 0 10px;
+  line-height: 1.8;
+}
+
+.sadra-consult-card a {
+  display: block;
+  text-align: center;
+  padding: 9px 5px;
+  margin-top: 7px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.sadra-consult-whatsapp {
+  background: #25D366;
+  color: white;
+}
+
+.sadra-consult-phone {
+  background: #541b27;
+  color: #ead19a;
+}
+</style>
+
+<div class="sadra-consult-card" id="sadraConsultCard">
+
+  <button class="sadra-consult-close"
+    onclick="document.getElementById('sadraConsultCard').style.display='none'"
+    aria-label="بستن">×</button>
+
   <h3>مشاوره خرید فرش صدرا</h3>
+
   <p>برای انتخاب بهترین فرش، با ما در ارتباط باشید.</p>
 
   <a class="sadra-consult-whatsapp"
@@ -1111,8 +1182,9 @@ loadProducts();
 
   <a class="sadra-consult-phone"
      href="tel:+989144100637">
-     تماس تلفنی با مدیریت فروش
+     تماس با مدیریت فروش
   </a>
+
 </div>
 </body>
 </html>
