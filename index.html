@@ -1161,17 +1161,93 @@ loadProducts();
   background: #541b27;
   color: #ead19a;
 }
+  <style>
+.sadra-consult-card {
+  position: fixed;
+  right: 18px;
+  bottom: 90px;
+  width: 285px;
+  max-width: calc(100vw - 36px);
+  padding: 22px 18px 18px;
+  border: 1px solid rgba(201,164,92,.8);
+  border-radius: 20px;
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 35px rgba(40,17,23,.22);
+  z-index: 9998;
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.sadra-consult-card.hidden {
+  display: none !important;
+}
+
+.sadra-consult-close {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  border: 0;
+  background: rgba(84,27,39,.10);
+  color: #541b27;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.sadra-consult-card h3 {
+  color: #541b27;
+  margin: 4px 0 10px;
+  font-size: 17px;
+}
+
+.sadra-consult-card p {
+  color: #35251f;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0 0 13px;
+}
+
+.sadra-consult-card a {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  margin-top: 9px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.sadra-consult-whatsapp {
+  background: #25D366;
+  color: white;
+}
+
+.sadra-consult-phone {
+  background: #541b27;
+  color: #ead19a;
+  border: 1px solid #c9a45c;
+}
 </style>
 
 <div class="sadra-consult-card" id="sadraConsultCard">
 
   <button class="sadra-consult-close"
-    onclick="document.getElementById('sadraConsultCard').style.display='none'"
+    id="sadraConsultClose"
+    type="button"
     aria-label="بستن">×</button>
 
   <h3>مشاوره خرید فرش صدرا</h3>
 
-  <p>برای انتخاب بهترین فرش، با ما در ارتباط باشید.</p>
+  <p>
+    برای انتخاب فرش اصیل تبریز و دریافت اطلاعات بیشتر،
+    با مشاوران فروش فرش صدرا همراه باشید.
+  </p>
 
   <a class="sadra-consult-whatsapp"
      href="https://wa.me/989355418980"
@@ -1186,5 +1262,26 @@ loadProducts();
   </a>
 
 </div>
+
+<script>
+(function() {
+  const button = document.querySelector(".sadra-whatsapp-float");
+  const card = document.getElementById("sadraConsultCard");
+  const close = document.getElementById("sadraConsultClose");
+
+  if (!card || !close) return;
+
+  close.addEventListener("click", function() {
+    card.classList.add("hidden");
+  });
+
+  if (button) {
+    button.addEventListener("click", function(event) {
+      event.preventDefault();
+      card.classList.toggle("hidden");
+    });
+  }
+})();
+</script>
 </body>
 </html>
