@@ -1233,32 +1233,106 @@ loadProducts();
   color: #ead19a;
   border: 1px solid #c9a45c;
 }
+<style>
+.sadra-consult-card {
+  position: fixed;
+  right: 18px;
+  bottom: 90px;
+  width: 290px;
+  max-width: calc(100vw - 36px);
+  padding: 45px 20px 20px;
+  border: 1px solid rgba(201,164,92,.85);
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.82),
+    rgba(250,239,222,.55)
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    0 15px 40px rgba(48,20,28,.20),
+    inset 0 1px 0 rgba(255,255,255,.85);
+  z-index: 9998;
+  direction: rtl;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.sadra-consult-card h3 {
+  color: #541b27;
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+
+.sadra-consult-close {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(84,27,39,.15);
+  border-radius: 50%;
+  background: rgba(84,27,39,.08);
+  color: #541b27;
+  font-size: 23px;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+.sadra-consult-card a {
+  display: block;
+  padding: 13px 10px;
+  margin-top: 11px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: transform .2s ease;
+}
+
+.sadra-consult-card a:active {
+  transform: scale(.97);
+}
+
+.sadra-consult-whatsapp {
+  background: linear-gradient(135deg,#29d875,#159b50);
+  color: white;
+  box-shadow: 0 5px 14px rgba(25,160,80,.22);
+}
+
+.sadra-consult-phone {
+  background: linear-gradient(135deg,#682638,#451421);
+  color: #f0d59a;
+  border: 1px solid #c9a45c;
+  box-shadow: 0 5px 14px rgba(84,27,39,.18);
+}
 </style>
 
 <div class="sadra-consult-card" id="sadraConsultCard">
 
-  <button class="sadra-consult-close"
-    id="sadraConsultClose"
+  <button
     type="button"
-    aria-label="بستن">×</button>
+    class="sadra-consult-close"
+    aria-label="بستن"
+    onclick="document.getElementById('sadraConsultCard').style.display='none'">
+    ×
+  </button>
 
   <h3>مشاوره خرید فرش صدرا</h3>
-
-  <p>
-    برای انتخاب فرش اصیل تبریز و دریافت اطلاعات بیشتر،
-    با مشاوران فروش فرش صدرا همراه باشید.
-  </p>
 
   <a class="sadra-consult-whatsapp"
      href="https://wa.me/989355418980"
      target="_blank"
      rel="noopener noreferrer">
-     مشاوره در واتساپ
+    مشاوره در واتساپ
   </a>
 
   <a class="sadra-consult-phone"
      href="tel:+989144100637">
-     تماس با مدیریت فروش
+    تماس با مدیریت فروش
   </a>
 
 </div>
@@ -1267,20 +1341,17 @@ loadProducts();
 (function() {
   const button = document.querySelector(".sadra-whatsapp-float");
   const card = document.getElementById("sadraConsultCard");
-  const close = document.getElementById("sadraConsultClose");
 
-  if (!card || !close) return;
+  if (!card || !button) return;
 
-  close.addEventListener("click", function() {
-    card.classList.add("hidden");
+  button.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    card.style.display =
+      getComputedStyle(card).display === "none"
+      ? "block"
+      : "none";
   });
-
-  if (button) {
-    button.addEventListener("click", function(event) {
-      event.preventDefault();
-      card.classList.toggle("hidden");
-    });
-  }
 })();
 </script>
 </body>
