@@ -1008,45 +1008,7 @@ loadProducts();
   font-size:22px;
 }
 </style>
-
-<div class="sadra-consult-card" id="sadraConsultCard">
-  <button class="sadra-consult-close" id="sadraConsultClose">×</button>
-  <h3>مشاوره خرید فرش صدرا</h3>
-  <p>برای انتخاب و دریافت اطلاعات فرش‌ها با ما در ارتباط باشید.</p>
-  <a class="sadra-consult-whatsapp"
-     href="https://wa.me/989355418980"
-     target="_blank" rel="noopener noreferrer">
-     مشاوره در واتساپ
-  </a>
-  <a class="sadra-consult-phone" href="tel:+989144100637">
-     تماس تلفنی با مدیریت فروش
-  </a>
-</div>
-
-<script>
-(function(){
-  const button = document.querySelector(".sadra-whatsapp-float");
-  const card = document.getElementById("sadraConsultCard");
-  const close = document.getElementById("sadraConsultClose");
-
-  if (!button || !card || !close) return;
-
-  button.addEventListener("click", function(event){
-    event.preventDefault();
-    card.classList.toggle("open");
-  });
-
-  close.addEventListener("click", function(){
-    card.classList.remove("open");
-  });
-
-  document.addEventListener("click", function(event){
-    if (!card.contains(event.target) && !button.contains(event.target)) {
-      card.classList.remove("open");
-    }
-  });
-})();
-</script><style>
+<style>
 .sadra-consult-card {
   display:block !important;
   position:fixed;
